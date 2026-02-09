@@ -14,7 +14,7 @@ Copy-Item -Path "$TemplateDir/*" -Destination $DistDir -Recurse
 $CommitSha = git rev-parse --short=7 HEAD
 $ModuleProp = Join-Path -Path $DistDir -ChildPath "module.prop"
 $Content = Get-Content -Path $ModuleProp -Raw
-$Content = $Content -replace "version=.*", "version=build-$CommitSha"
+$Content = $Content -replace "version=.*", "version=$CommitSha"
 $Content = $Content -replace "versionCode=.*", "versionCode=$(Get-Date -Format 'yyyyMMdd')"
 Set-Content -Path $ModuleProp -Value $Content -NoNewline
 
