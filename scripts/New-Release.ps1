@@ -8,7 +8,7 @@ $OutputDir = Join-Path -Path $PSScriptRoot -ChildPath "../output"
 # Copy Template
 $TemplateDir = Join-Path -Path $PSScriptRoot -ChildPath "../template"
 New-Item -Path $DistDir -ItemType Directory | Out-Null
-Copy-Item -Path $TemplateDir -Destination $DistDir -Recurse
+Copy-Item -Path "$TemplateDir/*" -Destination $DistDir -Recurse
 
 # Inject commit SHA into module.prop
 $CommitSha = git rev-parse HEAD
