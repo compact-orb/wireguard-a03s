@@ -1,0 +1,6 @@
+id=wireguard-a03s
+name=wireguard-a03s
+version=v1.0.0
+versionCode=1
+author=compact-orb
+description=Adds WireGuard VPN support to Samsung Galaxy A03s stock kernel.
