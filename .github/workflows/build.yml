@@ -16,17 +16,17 @@ jobs:
         shell: pwsh
         run: ./scripts/Install-Tools.ps1
 
-      - name: Enable WireGuard
-        shell: pwsh
-        run: ./scripts/Enable-WireGuard.ps1
+      # - name: Enable WireGuard
+      #   shell: pwsh
+      #   run: ./scripts/Enable-WireGuard.ps1
 
       - name: Build Module
         shell: pwsh
         run: ./scripts/Build-Kernel.ps1
 
-      - name: Prepare Release
-        shell: pwsh
-        run: ./scripts/New-Release.ps1
+      # - name: Prepare Release
+      #   shell: pwsh
+      #   run: ./scripts/New-Release.ps1
 
       - name: Create Release
         env:
@@ -34,6 +34,8 @@ jobs:
         run: |
           SHORT_SHA="${{ github.sha }}"
           SHORT_SHA="${SHORT_SHA:0:7}"
+          mkdir output
+          zip -r9 "output/kernel-build-${SHORT_SHA}.zip" src/output/
           gh release create "build-${SHORT_SHA}" \
-            --title "wireguard-a03s build-${SHORT_SHA}" \
-            output/wireguard-a03s.zip
+            --title "kernel build-${SHORT_SHA}" \
+            "output/kernel-build-${SHORT_SHA}.zip"

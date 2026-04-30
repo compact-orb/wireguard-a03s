@@ -21,11 +21,13 @@ $Env:CONFIG_SECTION_MISMATCH_WARN_ONLY = "y"
 
 Set-Location -Path $SrcDir
 
-Write-Host -Object "Generating config..."
-make O=$KernelOutputDir a03s_defconfig
+# Write-Host -Object "Generating config..."
+# make O=$KernelOutputDir a03s_defconfig
 
-Write-Host -Object "Preparing kernel for module build..."
-make O=$KernelOutputDir --jobs=$([System.Environment]::ProcessorCount) modules_prepare
+# Write-Host -Object "Preparing kernel for module build..."
+# make O=$KernelOutputDir --jobs=$([System.Environment]::ProcessorCount) modules_prepare
 
-Write-Host -Object "Building modules..."
-make O=$KernelOutputDir --jobs=$([System.Environment]::ProcessorCount) modules
+# Write-Host -Object "Building modules..."
+# make O=$KernelOutputDir --jobs=$([System.Environment]::ProcessorCount) modules
+
+make O=$KernelOutputDir --jobs=$([System.Environment]::ProcessorCount)
