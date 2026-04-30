@@ -35,7 +35,7 @@ jobs:
           SHORT_SHA="${{ github.sha }}"
           SHORT_SHA="${SHORT_SHA:0:7}"
           mkdir output
-          zip -r9 "output/kernel-build-${SHORT_SHA}.zip" src/output/
+          tar --create --file="output/kernel-build-${SHORT_SHA}.tar.zst" --use-compress-program="zstd -12 --long" --directory=./src/output .
           gh release create "build-${SHORT_SHA}" \
             --title "kernel build-${SHORT_SHA}" \
-            "output/kernel-build-${SHORT_SHA}.zip"
+            "output/kernel-build-${SHORT_SHA}.tar.zst"
